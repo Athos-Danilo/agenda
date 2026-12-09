@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Tarefas | Agenda Minimalista e Gestão de Tarefas</title>
+  <meta
+    name="description"
+    content="Tarefas é uma agenda minimalista com conexão Google, prioridades claras e tarefas compostas por subtarefas."
+  />
+
+  <!-- Google Fonts: Outfit (100..900), Agrave Pro (100..700), BBH Bogle (400) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Agrave+Pro:wght@100;200;300;400;500;600;700&family=BBH+Bogle&family=Outfit:wght@100..900&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-grid">
+  <!-- Camada sutil de textura e brilho atmosférico (5 variações alternáveis) -->
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="ambient-orb ambient-orb-top"></div>
+    <div class="ambient-orb ambient-orb-side"></div>
+    <div class="ambient-aurora-layer"></div>
+    <div class="ambient-beams-layer"></div>
+    <div class="ambient-waves-layer">
+      <svg class="ambient-waves-svg" viewBox="0 0 1440 720" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="waveGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9" />
+            <stop offset="55%" stop-color="#e7e7ec" stop-opacity="0.72" />
+            <stop offset="100%" stop-color="#d5d5de" stop-opacity="0.52" />
+          </linearGradient>
+          <linearGradient id="waveGrad2" x1="100%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#eef5ff" stop-opacity="0.85" />
+            <stop offset="50%" stop-color="#eeeef2" stop-opacity="0.7" />
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0.92" />
+          </linearGradient>
+          <linearGradient id="waveGrad3" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#dfdfe6" stop-opacity="0.55" />
+            <stop offset="50%" stop-color="#ffffff" stop-opacity="0.88" />
+            <stop offset="100%" stop-color="#e7e7ec" stop-opacity="0.65" />
+          </linearGradient>
+        </defs>
+        <path
+          class="wave-path wave-path-1"
+          d="M-120,250 C220,130 510,360 860,230 C1150,120 1350,270 1560,190 L1560,720 L-120,720 Z"
+          fill="url(#waveGrad1)"
+        />
+        <path
+          class="wave-path wave-path-2"
+          d="M-120,380 C260,470 520,230 890,340 C1190,430 1380,260 1560,340 L1560,720 L-120,720 Z"
+          fill="url(#waveGrad2)"
+        />
+        <path
+          class="wave-path wave-path-3"
+          d="M-120,510 C280,410 610,590 980,470 C1230,390 1410,510 1560,460 L1560,720 L-120,720 Z"
+          fill="url(#waveGrad3)"
+        />
+      </svg>
+    </div>
+    <div class="ambient-pattern"></div>
+  </div>
+
+  <!-- Seletor temporário para testar os 5 fundos da tela -->
+  <div class="bg-switcher-bar" role="region" aria-label="Seletor temporário de fundo">
+    <button type="button" class="bg-switcher-btn" id="bgSwitcherBtn" title="Clique para alternar o fundo da tela">
+      <span class="bg-switcher-swatch" aria-hidden="true"></span>
+      <span class="bg-switcher-copy">
+        <span class="bg-switcher-label font-outfit fw-600" id="bgSwitcherName">1/5 · Grade Arquitetônica</span>
+        <span class="bg-switcher-hint font-agrave is-italic">Trocar fundo (temp)</span>
+      </span>
+      <svg class="bg-switcher-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M20 11A8.1 8.1 0 0 0 4.5 9M4 5V9H8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M4 13A8.1 8.1 0 0 0 19.5 15M20 19V15H16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+  </div>
+
+  <main>
+    <!-- Seção 1: Boas-vindas & Portão de Entrada -->
+    <section class="hero-section" id="boas-vindas">
+      <div class="container hero-container">
+        <!-- Marca personalizada central com ícone + nome animado -->
+        <div class="hero-brand-stage anim-brand" aria-label="Tarefas">
+          <div class="hero-brand-pill">
+            <span class="hero-brand-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                <rect x="2.5" y="3.5" width="19" height="17" rx="5" stroke="currentColor" stroke-width="1.65" />
+                <path d="M7.5 2V5M16.5 2V5M3 9H21" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" />
+                <rect x="7.2" y="12.2" width="4.4" height="4.4" rx="1.3" class="brand-glyph-accent" fill="currentColor" />
+                <path d="M13.8 14.4H17.2" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" />
+              </svg>
+              <span class="icon-ring-pulse" aria-hidden="true"></span>
+            </span>
+
+            <span class="hero-brand-wordmark">
+              <span class="wordmark-main font-bogle">TAREFAS</span>
+              <span class="wordmark-dot" aria-hidden="true"></span>
+              <span class="wordmark-sub font-agrave is-italic fw-500">agenda</span>
+            </span>
+
+            <span class="brand-shimmer" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <h1 class="hero-title">
+          <span class="hero-kicker font-bogle anim-step" style="--delay: 140ms;">ARQUITETURA DO SEU TEMPO</span>
+          <span class="hero-headline font-outfit anim-step" style="--delay: 240ms;">
+            <span class="fw-200">Sua agenda com</span>
+            <strong class="fw-700">clareza absoluta</strong><span class="fw-200">,</span>
+            <span class="hero-italic font-agrave fw-600 is-italic">prioridades vivas</span>
+            <span class="fw-200">e</span>
+            <strong class="fw-600">tarefas compostas</strong><span class="fw-300">.</span>
+          </span>
+        </h1>
+
+        <p class="hero-subtitle font-agrave anim-step" style="--delay: 350ms;">
+          Um espaço calmo e <em class="is-italic fw-500">meticulosamente desenhado</em> para organizar seu dia,
+          <strong class="fw-700">hierarquizar entregas</strong> e dividir grandes objetivos em subtarefas conectadas,
+          acessando com um toque pela sua conta Google.
+        </p>
+
+        <!-- Botões principais de boas-vindas (Conectar e Começar com Google) -->
+        <div class="hero-cta-wrap anim-step" style="--delay: 460ms;">
+          <div class="hero-cta-group" role="group" aria-label="Acesso à conta Google">
+            <a
+              href="../02-login/index.html"
+              class="btn-sso btn-sso-light"
+              data-auth-trigger="login"
+            >
+              <svg class="sso-google-mark" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M21.805 10.023H12.2v3.955h5.517c-.238 1.273-.962 2.352-2.05 3.076v2.56h3.314c1.94-1.787 3.059-4.417 3.059-7.535 0-.715-.064-1.404-.235-2.056ZM12.2 22c2.7 0 4.965-.894 6.62-2.419l-3.314-2.56c-.894.6-2.037.954-3.306.954-2.543 0-4.699-1.717-5.47-4.027H3.314v2.64A9.997 9.997 0 0 0 12.2 22ZM6.73 13.948a5.98 5.98 0 0 1-.312-1.948c0-.676.118-1.331.312-1.948V7.412H3.314A9.997 9.997 0 0 0 2.2 12c0 1.613.387 3.139 1.114 4.588l3.416-2.64ZM12.2 5.975c1.468 0 2.785.505 3.822 1.495l2.866-2.866C17.16 2.987 14.896 2 12.2 2a9.997 9.997 0 0 0-8.886 5.412l3.416 2.64c.771-2.31 2.927-4.077 5.47-4.077Z"
+                  fill="currentColor"
+                />
+              </svg>
+              <span class="sso-label font-outfit fw-600">Conectar com Google</span>
+              <svg class="sso-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+
+            <a
+              href="../03-cadastro/index.html"
+              class="btn-sso btn-sso-accent"
+              data-auth-trigger="cadastro"
+            >
+              <svg class="sso-google-mark" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M21.805 10.023H12.2v3.955h5.517c-.238 1.273-.962 2.352-2.05 3.076v2.56h3.314c1.94-1.78 3.059-4.417 3.059-7.535 0-.715-.064-1.404-.235-2.056ZM12.2 22c2.7 0 4.965-.894 6.62-2.419l-3.314-2.56c-.894.6-2.037.954-3.306.954-2.543 0-4.699-1.717-5.47-4.027H3.314v2.64A9.997 9.997 0 0 0 12.2 22ZM6.73 13.948a5.98 5.98 0 0 1-.312-1.948c0-.676.118-1.331.312-1.948V7.412H3.314A9.997 9.997 0 0 0 2.2 12c0 1.61.387 3.139 1.114 4.588l3.416-2.64ZM12.2 5.975c1.468 0 2.785.505 3.822 1.495l2.866-2.866C17.16 2.987 14.896 2 12.2 2a9.997 9.997 0 0 0-8.886 5.412l3.416 2.64c.771-2.31 2.927-4.077 5.47-4.077Z"
+                  fill="currentColor"
+                />
+              </svg>
+              <span class="sso-label font-outfit fw-600">Começar com Google</span>
+              <svg class="sso-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </div>
+
+          <p class="hero-cta-note font-agrave is-italic">
+            Já possui conta? Use <span class="fw-600">Conectar com Google</span> · Primeiro acesso? Escolha <span class="fw-600">Começar com Google</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção 2: Os 4 Pilares da Experiência -->
+    <section class="pillars-section" id="pilares">
+      <div class="container">
+        <div class="pillars-header reveal-item" style="--reveal-delay: 120ms;">
+          <span class="section-tag font-bogle">ARQUITETURA DE PRODUTIVIDADE</span>
+          <h2 class="section-title font-outfit">
+            <span class="fw-300">Minimalismo não é falta. É</span>
+            <strong class="fw-700">precisão</strong>
+            <span class="font-agrave fw-500 is-italic">em cada detalhe.</span>
+          </h2>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card reveal-item" style="--reveal-delay: 180ms;">
+            <div class="pillar-top">
+              <span class="pillar-index font-bogle">01</span>
+              <span class="pillar-badge font-outfit fw-600">Google Auth</span>
+            </div>
+            <h3 class="pillar-title font-outfit fw-600">Login &amp; Cadastro Instantâneo</h3>
+            <p class="pillar-text font-agrave">
+              Entre ou crie sua conta conectando seu <strong class="fw-700">perfil Google</strong> em segundos,
+              sem fricção, mantendo foto, e-mail e preferências da agenda prontos.
+            </p>
+          </article>
+
+          <article class="pillar-card is-elevated reveal-item" style="--reveal-delay: 270ms;">
+            <div class="pillar-top">
+              <span class="pillar-index font-bogle">02</span>
+              <span class="pillar-badge font-outfit fw-600">Priorização</span>
+            </div>
+            <h3 class="pillar-title font-outfit fw-600">Níveis de Prioridade</h3>
+            <p class="pillar-text font-agrave">
+              Cada tarefa nasce com peso claro (<em class="is-italic">Baixa, Média, Alta ou Urgente</em>), diferenciadas
+              por tonalidades sutis de branco e cinza para guiar o olhar sem poluição.
+            </p>
+          </article>
+
+          <article class="pillar-card reveal-item" style="--reveal-delay: 360ms;">
+            <div class="pillar-top">
+              <span class="pillar-index font-bogle">03</span>
+              <span class="pillar-badge font-outfit fw-600">Hierarquia</span>
+            </div>
+            <h3 class="pillar-title font-outfit fw-600">Tarefas Compostas</h3>
+            <p class="pillar-text font-agrave">
+              Uma tarefa pode ser composta por <strong class="fw-700">outras tarefas filhas</strong>. Conforme você conclui os subitens,
+              o progresso da tarefa principal atualiza automaticamente.
+            </p>
+          </article>
+
+          <article class="pillar-card reveal-item" style="--reveal-delay: 450ms;">
+            <div class="pillar-top">
+              <span class="pillar-index font-bogle">04</span>
+              <span class="pillar-badge font-outfit fw-600">Responsivo</span>
+            </div>
+            <h3 class="pillar-title font-outfit fw-600">Experiência de App no Celular</h3>
+            <p class="pillar-text font-agrave">
+              No smartphone, a navegação desce para uma <em class="is-italic fw-500">nav bar inferior</em> fixa e ergonômica,
+              operável com o polegar como um aplicativo nativo.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé profissional com segurança, contato e redes sociais -->
+  <footer class="site-footer reveal-item" id="rodape" style="--reveal-delay: 140ms;">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Coluna 1: Marca -->
+        <div class="footer-brand-col">
+          <a href="#boas-vindas" class="brand-mark footer-brand-link" aria-label="Tarefas, voltar ao topo">
+            <span class="brand-glyph footer-glyph" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <rect x="2.5" y="3.5" width="19" height="17" rx="5" stroke="currentColor" stroke-width="1.6" />
+                <path d="M7.5 2V5M16.5 2V5M3 9H21" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                <rect x="7.5" y="12.5" width="4" height="4" rx="1.2" class="brand-glyph-accent" fill="currentColor" />
+                <path d="M14 14.5H17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+              </svg>
+            </span>
+            <span class="brand-name font-bogle">TAREFAS</span>
+          </a>
+          <p class="footer-tagline font-agrave">
+            Agenda minimalista para organizar compromissos, definir prioridades e acompanhar tarefas compostas com clareza.
+          </p>
+          <div class="footer-security-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 2.5L4.5 5.8V11.6C4.5 16.4 7.7 20.8 12 22C16.3 20.8 19.5 16.4 19.5 11.6V5.8L12 2.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+              <path d="M9 12.2L11 14.2L15.2 10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span class="font-outfit fw-500">Dados protegidos com criptografia</span>
+          </div>
+        </div>
+
+        <!-- Coluna 2: Segurança & Privacidade -->
+        <div class="footer-col">
+          <h3 class="footer-col-title font-outfit fw-600">Segurança e Privacidade</h3>
+          <ul class="footer-links-list font-agrave">
+            <li><a href="#privacidade" class="footer-link" data-info-modal="privacidade">Política de Privacidade</a></li>
+            <li><a href="#seguranca" class="footer-link" data-info-modal="seguranca">Segurança de Dados</a></li>
+            <li><a href="#termos" class="footer-link" data-info-modal="termos">Termos de Uso</a></li>
+            <li><a href="#lgpd" class="footer-link" data-info-modal="lgpd">Conformidade e LGPD</a></li>
+          </ul>
+        </div>
+
+        <!-- Coluna 3: Contato -->
+        <div class="footer-col">
+          <h3 class="footer-col-title font-outfit fw-600">Contato e Suporte</h3>
+          <ul class="footer-contact-list font-agrave">
+            <li>
+              <a href="mailto:contato@tarefas.app.br" class="footer-contact-item">
+                <span class="footer-icon-box" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+                    <rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="1.7" />
+                    <path d="M4.5 7L12 12.5L19.5 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <span>contato@tarefas.app.br</span>
+              </a>
+            </li>
+            <li>
+              <a href="mailto:suporte@tarefas.app.br" class="footer-contact-item">
+                <span class="footer-icon-box" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+                    <path d="M4 13V11A8 8 0 0 1 20 11V13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+                    <rect x="2.5" y="12" width="4" height="6" rx="2" stroke="currentColor" stroke-width="1.7" />
+                    <rect x="17.5" y="12" width="4" height="6" rx="2" stroke="currentColor" stroke-width="1.7" />
+                    <path d="M18 18C18 20 16 21 13.5 21H12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+                  </svg>
+                </span>
+                <span>suporte@tarefas.app.br</span>
+              </a>
+            </li>
+            <li class="footer-contact-meta font-outfit">
+              Atendimento de segunda a sexta, 09h às 18h
+            </li>
+          </ul>
+        </div>
+
+        <!-- Coluna 4: Redes Sociais -->
+        <div class="footer-col">
+          <h3 class="footer-col-title font-outfit fw-600">Redes Sociais</h3>
+          <p class="footer-social-desc font-agrave">
+            Acompanhe novidades e atualizações do produto.
+          </p>
+          <div class="footer-socials" aria-label="Redes sociais do Tarefas">
+            <a href="#instagram" class="social-pill" aria-label="Instagram do Tarefas" data-info-modal="instagram">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.75" />
+                <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.75" />
+                <circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" />
+              </svg>
+              <span class="font-outfit fw-500">Instagram</span>
+            </a>
+
+            <a href="#facebook" class="social-pill" aria-label="Facebook do Tarefas" data-info-modal="facebook">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M14.5 8H17V4.5H14.5C11.8 4.5 10.5 6.1 10.5 8.5V10.5H8V14H10.5V20.5H14V14H16.6L17.1 10.5H14V8.8C14 8.2 14.2 8 14.5 8Z"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span class="font-outfit fw-500">Facebook</span>
+            </a>
+
+            <a href="#twitter" class="social-pill" aria-label="Twitter do Tarefas" data-info-modal="twitter">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M20.5 6.8C19.8 7.1 19.1 7.3 18.3 7.4C19.1 6.9 19.7 6.2 20 5.3C19.2 5.7 18.4 6.1 17.5 6.2C16.8 5.5 15.8 5 14.7 5C12.6 5 10.9 6.7 10.9 8.8C10.9 9.1 10.9 9.4 11 9.7C7.9 9.5 5.1 8 3.2 5.7C2.9 6.3 2.7 7 2.7 7.6C2.7 8.9 3.4 10.1 4.4 10.8C3.8 10.8 3.2 10.6 2.7 10.3V10.4C2.7 12.2 4 13.7 5.7 14.1C5.4 14.2 5.1 14.2 4.7 14.2C4.5 14.2 4.2 14.2 4 14.1C4.5 15.6 5.9 16.7 7.5 16.8C6.2 17.8 4.6 18.4 2.8 18.4C2.5 18.4 2.2 18.4 2 18.3C3.7 19.4 5.7 20 7.8 20C14.8 20 18.6 14.2 18.6 9.2V8.7C19.4 8.2 20 7.5 20.5 6.8Z"
+                  stroke="currentColor"
+                  stroke-width="1.65"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span class="font-outfit fw-500">Twitter</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span class="footer-copy font-outfit">© 2026 Tarefas. Todos os direitos reservados.</span>
+        <span class="footer-version font-agrave is-italic">Protótipo inicial da aplicação web</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Nav Bar Inferior Exclusiva para Celulares (Responsivo App-Like) -->
+  <nav class="mobile-bottom-nav anim-nav-up" aria-label="Navegação inferior mobile">
+    <a href="#boas-vindas" class="mobile-nav-item is-active" data-mobile-nav="inicio">
+      <span class="mobile-nav-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M4 10.5L12 4L20 10.5V19A1.5 1.5 0 0 1 18.5 20.5H5.5A1.5 1.5 0 0 1 4 19V10.5Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" />
+          <path d="M9.5 20.5V14.5H14.5V20.5" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" />
+        </svg>
+      </span>
+      <span class="mobile-nav-label">Início</span>
+    </a>
+
+    <a href="#pilares" class="mobile-nav-item" data-mobile-nav="funcoes">
+      <span class="mobile-nav-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <rect x="4" y="4" width="6.5" height="6.5" rx="2" stroke="currentColor" stroke-width="1.75" />
+          <rect x="13.5" y="4" width="6.5" height="6.5" rx="2" stroke="currentColor" stroke-width="1.75" />
+          <rect x="4" y="13.5" width="6.5" height="6.5" rx="2" stroke="currentColor" stroke-width="1.75" />
+          <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2" stroke="currentColor" stroke-width="1.75" />
+        </svg>
+      </span>
+      <span class="mobile-nav-label">Funções</span>
+    </a>
+
+    <a href="../02-login/index.html" class="mobile-nav-item is-accent" data-auth-trigger="login" data-mobile-nav="login">
+      <span class="mobile-nav-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M14 4H17.5A2.5 2.5 0 0 1 20 6.5V17.5A2.5 2.5 0 0 1 17.5 20H14" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+          <path d="M4 12H15M15 12L11.5 8.5M15 12L11.5 15.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </span>
+      <span class="mobile-nav-label">Login</span>
+    </a>
+
+    <a href="../03-cadastro/index.html" class="mobile-nav-item" data-auth-trigger="cadastro" data-mobile-nav="cadastro">
+      <span class="mobile-nav-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <circle cx="11" cy="8.5" r="3.2" stroke="currentColor" stroke-width="1.75" />
+          <path d="M4.8 19.2C5.6 16.5 8 15 11 15C13.9 15 16.3 16.4 17.1 19.2" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+          <path d="M19 6.5V11.5M16.5 9H21.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+        </svg>
+      </span>
+      <span class="mobile-nav-label">Criar conta</span>
+    </a>
+  </nav>
+
+  <!-- Modal / Sheet de Prévia do Fluxo Google e Informações -->
+  <div class="auth-sheet-backdrop" id="authSheet" hidden aria-hidden="true">
+    <div
+      class="auth-sheet-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="authSheetTitle"
+    >
+      <div class="auth-sheet-handle" aria-hidden="true"></div>
+      <button type="button" class="auth-sheet-close" id="authSheetClose" aria-label="Fechar janela">
+        ✕
+      </button>
+
+      <div class="auth-sheet-header">
+        <span class="auth-sheet-kicker font-bogle" id="authSheetKicker">TAREFAS · GOOGLE AUTH</span>
+        <h3 class="auth-sheet-title font-outfit fw-600" id="authSheetTitle">Conectar com Conta Google</h3>
+        <p class="auth-sheet-desc font-agrave" id="authSheetDesc">
+          Esta ação abrirá a tela dedicada de autenticação Google nas próximas etapas do protótipo.
+        </p>
+      </div>
+
+      <div class="auth-sheet-preview-card" id="authSheetPreviewCard">
+        <div class="google-mock-row">
+          <span class="google-mock-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M21.805 10.023H12.2v3.955h5.517c-.238 1.273-.962 2.352-2.05 3.076v2.56h3.314c1.94-1.787 3.059-4.417 3.059-7.535 0-.715-.064-1.404-.235-2.056ZM12.2 22c2.7 0 4.965-.894 6.62-2.419l-3.314-2.56c-.894.6-2.037.954-3.306.954-2.543 0-4.699-1.717-5.47-4.027H3.314v2.64A9.997 9.997 0 0 0 12.2 22ZM6.73 13.948a5.98 5.98 0 0 1-.312-1.948c0-.676.118-1.331.312-1.948V7.412H3.314A9.997 9.997 0 0 0 2.2 12c0 1.613.387 3.139 1.114 4.588l3.416-2.64ZM12.2 5.975c1.468 0 2.785.505 3.822 1.495l2.866-2.866C17.16 2.987 14.896 2 12.2 2a9.997 9.997 0 0 0-8.886 5.412l3.416 2.64c.771-2.31 2.927-4.077 5.47-4.077Z" fill="currentColor" />
+            </svg>
+          </span>
+          <div>
+            <div class="google-mock-title font-outfit fw-600" id="authSheetActionLabel">Continuar com Google</div>
+            <div class="google-mock-path font-agrave is-italic" id="authSheetTargetPath">Destino: 02-login/index.html</div>
+          </div>
+        </div>
+        <div class="google-mock-accounts">
+          <button type="button" class="mock-account-option" id="mockAccountSelect">
+            <span class="mock-avatar font-bogle">AC</span>
+            <span class="mock-account-info">
+              <strong class="font-outfit fw-600">Ana Clara Ribeiro</strong>
+              <span class="font-agrave">ana.clara@gmail.com</span>
+            </span>
+            <span class="mock-account-tag font-outfit fw-500">Simular →</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="auth-sheet-feedback" id="authSheetFeedback" hidden>
+        <p class="font-agrave" id="authSheetFeedbackText"></p>
+      </div>
+
+      <div class="auth-sheet-footer">
+        <button type="button" class="btn btn-primary btn-md w-full" id="authSheetConfirm">
+          Fechar prévia
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

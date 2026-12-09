@@ -1,0 +1,38 @@
+{
+  "name": "tarefas-backend",
+  "version": "0.2.0",
+  "description": "Backend da aplicacao Tarefas em Node.js com Express, TypeScript, PostgreSQL e MongoDB.",
+  "type": "module",
+  "main": "dist/servidor.js",
+  "scripts": {
+    "dev": "tsx watch src/servidor.ts",
+    "build": "tsc",
+    "start": "node dist/servidor.js",
+    "typecheck": "tsc --noEmit",
+    "db:migrar": "tsx src/infra/postgres/executarMigracao.ts"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "mongodb": "^6.12.0",
+    "multer": "^2.5.0",
+    "pg": "^8.13.1",
+    "sharp": "^0.33.5",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "@types/jsonwebtoken": "^9.0.7",
+    "@types/multer": "^1.4.12",
+    "@types/node": "^22.10.2",
+    "@types/pg": "^8.11.10",
+    "@types/supertest": "^6.0.2",
+    "supertest": "^7.0.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^3.0.4"
+  }
+}

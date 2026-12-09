@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Login | Tarefas</title>
+  <meta
+    name="description"
+    content="Acesse sua agenda e tarefas conectando sua conta Google com segurança."
+  />
+
+  <!-- Google Fonts: Outfit (100..900), Agrave Pro (100..700), BBH Bogle (400) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Agrave+Pro:wght@100;200;300;400;500;600;700&family=BBH+Bogle&family=Outfit:wght@100..900&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-grid">
+  <!-- Camada Atmosférica de Fundo -->
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="ambient-orb ambient-orb-top"></div>
+    <div class="ambient-orb ambient-orb-side"></div>
+    <div class="ambient-pattern"></div>
+  </div>
+
+  <!-- Botão discreto de retorno para Boas-vindas (Desktop & Tablet) -->
+  <div class="back-nav-wrap">
+    <a href="../01-boas-vindas/index.html" class="back-pill" aria-label="Voltar para a tela inicial">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M15 6L9 12L15 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <span class="font-outfit fw-500">Início</span>
+    </a>
+  </div>
+
+  <main class="auth-stage">
+    <div class="container auth-container">
+      <!-- Marca personalizada central -->
+      <div class="hero-brand-stage anim-brand">
+        <a href="../01-boas-vindas/index.html" class="hero-brand-pill" aria-label="Tarefas, voltar ao início">
+          <span class="hero-brand-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <rect x="2.5" y="3.5" width="19" height="17" rx="5" stroke="currentColor" stroke-width="1.65" />
+              <path d="M7.5 2V5M16.5 2V5M3 9H21" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" />
+              <rect x="7.2" y="12.2" width="4.4" height="4.4" rx="1.3" class="brand-glyph-accent" fill="currentColor" />
+              <path d="M13.8 14.4H17.2" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" />
+            </svg>
+            <span class="icon-ring-pulse" aria-hidden="true"></span>
+          </span>
+          <span class="hero-brand-wordmark">
+            <span class="wordmark-main font-bogle">TAREFAS</span>
+            <span class="wordmark-dot" aria-hidden="true"></span>
+            <span class="wordmark-sub font-agrave is-italic fw-500">agenda</span>
+          </span>
+          <span class="brand-shimmer" aria-hidden="true"></span>
+        </a>
+      </div>
+
+      <!-- Título da tela de Login -->
+      <div class="auth-heading-block">
+        <span class="auth-kicker font-bogle anim-step" style="--delay: 110ms;">ACESSO SEGURO · CONTA GOOGLE</span>
+        <h1 class="auth-title font-outfit anim-step" style="--delay: 200ms;">
+          <span class="fw-200">Entre na sua</span>
+          <strong class="fw-700">agenda</strong>
+          <span class="fw-200">com</span>
+          <span class="auth-title-italic font-agrave fw-600 is-italic">um toque.</span>
+        </h1>
+        <p class="auth-subtitle font-agrave anim-step" style="--delay: 290ms;">
+          Conecte seu perfil Google para retomar seus horários, prioridades e tarefas compostas em sincronia.
+        </p>
+      </div>
+
+      <!-- Cartão Principal de Login Google -->
+      <section class="auth-card anim-step" style="--delay: 380ms;" aria-label="Autenticação com Google">
+        <!-- Estado 1: Seleção / Botão Principal Google -->
+        <div class="auth-view" id="loginViewDefault">
+          <button type="button" class="btn-sso btn-sso-accent w-full" id="primaryGoogleLoginBtn">
+            <svg class="sso-google-mark" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M21.805 10.023H12.2v3.955h5.517c-.238 1.273-.962 2.352-2.05 3.076v2.56h3.314c1.94-1.787 3.059-4.417 3.059-7.535 0-.715-.064-1.404-.235-2.056ZM12.2 22c2.7 0 4.965-.894 6.62-2.419l-3.314-2.56c-.894.6-2.037.954-3.306.954-2.543 0-4.699-1.717-5.47-4.027H3.314v2.64A9.997 9.997 0 0 0 12.2 22ZM6.73 13.948a5.98 5.98 0 0 1-.312-1.948c0-.676.118-1.331.312-1.948V7.412H3.314A9.997 9.997 0 0 0 2.2 12c0 1.613.387 3.139 1.114 4.588l3.416-2.64ZM12.2 5.975c1.468 0 2.785.505 3.822 1.495l2.866-2.866C17.16 2.987 14.896 2 12.2 2a9.997 9.997 0 0 0-8.886 5.412l3.416 2.64c.771-2.31 2.927-4.077 5.47-4.077Z"
+                fill="currentColor"
+              />
+            </svg>
+            <span class="sso-label font-outfit fw-600">Continuar com Google</span>
+            <svg class="sso-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+
+          <div class="auth-divider">
+            <span class="divider-line" aria-hidden="true"></span>
+            <span class="divider-text font-agrave is-italic">ou escolha uma conta conectada</span>
+            <span class="divider-line" aria-hidden="true"></span>
+          </div>
+
+          <!-- Lista de contas recentes do Google -->
+          <div class="account-list" role="list" aria-label="Contas Google recentes">
+            <button
+              type="button"
+              class="account-row"
+              data-account-name="Ana Clara Ribeiro"
+              data-account-email="ana.clara@gmail.com"
+              data-account-initials="AC"
+            >
+              <span class="account-avatar font-bogle">AC</span>
+              <span class="account-meta">
+                <strong class="font-outfit fw-600">Ana Clara Ribeiro</strong>
+                <span class="font-agrave">ana.clara@gmail.com</span>
+              </span>
+              <span class="account-action font-outfit fw-500">
+                Entrar
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </button>
+
+            <button
+              type="button"
+              class="account-row"
+              data-account-name="Marcos Vinicius"
+              data-account-email="marcos.agenda@gmail.com"
+              data-account-initials="MV"
+            >
+              <span class="account-avatar is-muted font-bogle">MV</span>
+              <span class="account-meta">
+                <strong class="font-outfit fw-600">Marcos Vinicius</strong>
+                <span class="font-agrave">marcos.agenda@gmail.com</span>
+              </span>
+              <span class="account-action font-outfit fw-500">
+                Entrar
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </button>
+
+            <button type="button" class="account-row is-other" id="otherAccountToggleBtn">
+              <span class="account-avatar is-plus" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+              </span>
+              <span class="account-meta">
+                <strong class="font-outfit fw-500">Usar outra conta</strong>
+                <span class="font-agrave is-italic">Informar outro e-mail Google</span>
+              </span>
+              <span class="account-action font-outfit fw-500">
+                Usar
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </button>
+          </div>
+
+          <!-- Formulário discreto caso escolha "Usar outra conta Google" -->
+          <form class="other-account-form" id="otherAccountForm" hidden novalidate>
+            <label for="otherEmailInput" class="other-email-label font-outfit fw-500">
+              E-mail da conta Google
+            </label>
+            <div class="other-email-row">
+              <input
+                type="email"
+                id="otherEmailInput"
+                class="other-email-input font-outfit"
+                placeholder="voce@gmail.com"
+                autocomplete="email"
+                required
+              />
+              <button type="submit" class="btn-inline-connect font-outfit fw-600">
+                Conectar
+              </button>
+            </div>
+            <p class="other-email-error font-agrave" id="otherEmailError" hidden>
+              Informe um endereço de e-mail válido para simular o acesso.
+            </p>
+          </form>
+
+          <!-- Toggle estilo Apple: Manter conectado -->
+          <div class="auth-options-row">
+            <label class="apple-switch-label" for="keepSignedToggle">
+              <input type="checkbox" id="keepSignedToggle" class="apple-switch-input" checked />
+              <span class="apple-switch-track" aria-hidden="true">
+                <span class="apple-switch-thumb"></span>
+              </span>
+              <span class="font-agrave switch-copy">Manter sessão conectada neste dispositivo</span>
+            </label>
+          </div>
+
+          <!-- Rodapé interno do cartão: Alternar para Criar Conta -->
+          <div class="auth-card-switch">
+            <span class="font-agrave">Ainda não usa o Tarefas?</span>
+            <a href="../03-cadastro/index.html" class="switch-link font-outfit fw-600" data-next-screen="cadastro">
+              Criar conta com Google
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Estado 2: Conectando com Google -->
+        <div class="auth-view auth-view-loading" id="loginViewLoading" hidden aria-live="polite">
+          <div class="oauth-loader-ring" aria-hidden="true">
+            <span class="oauth-spinner"></span>
+            <span class="oauth-google-center">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M21.805 10.023H12.2v3.955h5.517c-.238 1.273-.962 2.352-2.05 3.076v2.56h3.314c1.94-1.787 3.059-4.417 3.059-7.535 0-.715-.064-1.404-.235-2.056ZM12.2 22c2.7 0 4.965-.894 6.62-2.419l-3.314-2.56c-.894.6-2.037.954-3.306.954-2.543 0-4.699-1.717-5.47-4.027H3.314v2.64A9.997 9.997 0 0 0 12.2 22ZM6.73 13.948a5.98 5.98 0 0 1-.312-1.948c0-.676.118-1.331.312-1.948V7.412H3.314A9.997 9.997 0 0 0 2.2 12c0 1.613.387 3.139 1.114 4.588l3.416-2.64ZM12.2 5.975c1.468 0 2.785.505 3.822 1.495l2.866-2.866C17.16 2.987 14.896 2 12.2 2a9.997 9.997 0 0 0-8.886 5.412l3.416 2.64c.771-2.31 2.927-4.077 5.47-4.077Z"
+                  fill="currentColor"
+                />
+              </svg>
+            </span>
+          </div>
+          <h2 class="state-title font-outfit fw-600">Conectando com Google</h2>
+          <p class="state-desc font-agrave" id="loadingAccountNote">
+            Validando credenciais e sincronizando sua agenda segura...
+          </p>
+        </div>
+
+        <!-- Estado 3: Sessão Conectada -->
+        <div class="auth-view auth-view-success" id="loginViewSuccess" hidden aria-live="polite">
+          <div class="success-check-badge" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M5.5 12.5L10 17L18.5 7.5" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+
+          <h2 class="state-title font-outfit fw-600">Conta Google conectada</h2>
+          <p class="state-desc font-agrave">
+            Sessão autenticada com sucesso. Sua agenda e prioridades estão prontas.
+          </p>
+
+          <div class="connected-profile-pill">
+            <span class="account-avatar font-bogle" id="connectedAvatar">AC</span>
+            <div class="connected-profile-copy">
+              <strong class="font-outfit fw-600" id="connectedName">Ana Clara Ribeiro</strong>
+              <span class="font-agrave" id="connectedEmail">ana.clara@gmail.com</span>
+            </div>
+            <span class="connected-status-tag font-outfit fw-600">Ativa</span>
+          </div>
+
+          <div class="success-actions">
+            <a href="../04-agenda/index.html" class="btn-sso btn-sso-accent w-full" id="openAgendaBtn" data-next-screen="agenda">
+              <span class="sso-label font-outfit fw-600">Abrir minha Agenda</span>
+              <svg class="sso-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+
+            <button type="button" class="btn-text-subtle font-outfit fw-500" id="switchAccountBtn">
+              Entrar com outra conta Google
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Selo de Segurança e Ajuda abaixo do cartão -->
+      <div class="auth-trust-footer anim-step" style="--delay: 480ms;">
+        <div class="trust-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2.5L4.5 5.8V11.6C4.5 16.4 7.7 20.8 12 22C16.3 20.8 19.5 16.4 19.5 11.6V5.8L12 2.5Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" />
+            <path d="M9 12.2L11 14.2L15.2 10" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span class="font-agrave">Autenticação via Google OAuth 2.0. Nenhuma senha armazenada.</span>
+        </div>
+
+        <button type="button" class="trust-help-btn font-outfit fw-500" id="openHelpSheetBtn">
+          Precisa de ajuda para entrar?
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Nav Bar Inferior Mobile -->
+  <nav class="mobile-bottom-nav anim-nav-up" aria-label="Navegação inferior mobile">
+    <a href="../01-boas-vindas/index.html" class="mobile-nav-item">
+      <span class="mobile-nav-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M4 10.5L12 4L20 10.5V19A1.5 1.5 0 0 1 18.5 20.5H5.5A1.5 1.5 0 0 1 4 19V10.5Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" />
+          <path d="M9.5 20.5V14.5H14.5V20.5" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" />
+        </svg>
+      </span>
+      <span class="mobile-nav-label">Início</span>
+    </a>
+
+    <a href="#loginViewDefault" class="mobile-nav-item is-active" aria-current="page">
+      <span class="mobile-nav-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M14 4H17.5A2.5 2.5 0 0 1 20 6.5V17.5A2.5 2.5 0 0 1 17.5 20H14" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+          <path d="M4 12H15M15 12L11.5 8.5M15 12L11.5 15.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </span>
+      <span class="mobile-nav-label">Login</span>
+    </a>
+
+    <a href="../03-cadastro/index.html" class="mobile-nav-item" data-next-screen="cadastro">
+      <span class="mobile-nav-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <circle cx="11" cy="8.5" r="3.2" stroke="currentColor" stroke-width="1.75" />
+          <path d="M4.8 19.2C5.6 16.5 8 15 11 15C13.9 15 16.3 16.4 17.1 19.2" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+          <path d="M19 6.5V11.5M16.5 9H21.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+        </svg>
+      </span>
+      <span class="mobile-nav-label">Criar conta</span>
+    </a>
+
+    <button type="button" class="mobile-nav-item" id="mobileHelpBtn">
+      <span class="mobile-nav-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.75" />
+          <path d="M9.8 9.6A2.3 2.3 0 0 1 14.3 10.2C14.3 11.7 12 12.1 12 13.7M12 16.7H12.01" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+        </svg>
+      </span>
+      <span class="mobile-nav-label">Ajuda</span>
+    </button>
+  </nav>
+
+  <!-- Sheet de Ajuda e Aviso de Próximas Telas -->
+  <div class="info-sheet-backdrop" id="infoSheet" hidden aria-hidden="true">
+    <div class="info-sheet-dialog" role="dialog" aria-modal="true" aria-labelledby="infoSheetTitle">
+      <div class="info-sheet-handle" aria-hidden="true"></div>
+      <button type="button" class="info-sheet-close" id="infoSheetClose" aria-label="Fechar janela">✕</button>
+      <span class="info-sheet-kicker font-bogle" id="infoSheetKicker">AJUDA · LOGIN GOOGLE</span>
+      <h3 class="info-sheet-title font-outfit fw-600" id="infoSheetTitle">Acesso com Conta Google</h3>
+      <p class="info-sheet-desc font-agrave" id="infoSheetDesc">
+        O Tarefas utiliza apenas a autenticação segura do Google. Clique em Continuar com Google ou selecione uma das contas recentes para testar o fluxo de entrada.
+      </p>
+      <button type="button" class="btn-sso btn-sso-accent w-full" id="infoSheetConfirm">
+        <span class="sso-label font-outfit fw-600">Entendi</span>
+      </button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

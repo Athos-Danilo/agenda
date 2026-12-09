@@ -1,0 +1,25 @@
+# Dependencias e builds
+node_modules/
+dist/
+dist-ssr/
+coverage/
+
+# Variaveis de ambiente e segredos locais
+.env
+.env.*
+!.env.example
+
+# Arquivos enviados e logs
+uploads/
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Sistema e editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.sw?

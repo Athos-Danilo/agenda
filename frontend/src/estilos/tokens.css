@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme {
+  --color-w-100: #ffffff;
+  --color-w-98: #fcfcfd;
+  --color-w-96: #fafafa;
+  --color-w-94: #f7f7f9;
+  --color-w-91: #f3f3f6;
+  --color-g-88: #eeeef2;
+  --color-g-84: #e7e7ec;
+  --color-g-80: #dfdfe6;
+  --color-g-75: #d5d5de;
+  --color-g-70: #cacad4;
+  --color-g-62: #b8b8c4;
+  --color-g-54: #a3a3b0;
+  --color-g-46: #8e8e9b;
+  --color-g-38: #787886;
+  --color-g-32: #686875;
+  --color-g-26: #5c5c68;
+
+  --color-accent: #0d9488;
+  --color-accent-hover: #108178;
+  --color-accent-deep: #136c67;
+  --color-accent-soft: #e7f4f3;
+  --color-accent-tint: #cae7e5;
+
+  --font-outfit: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-agrave: 'Agrave Pro', Georgia, serif;
+  --font-bogle: 'BBH Bogle', 'Outfit', sans-serif;
+
+  --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  --w-100: #ffffff;
+  --w-98: #fcfcfd;
+  --w-96: #fafafa;
+  --w-94: #f7f7f9;
+  --w-91: #f3f3f6;
+  --g-88: #eeeef2;
+  --g-84: #e7e7ec;
+  --g-80: #dfdfe6;
+  --g-75: #d5d5de;
+  --g-70: #cacad4;
+  --g-62: #b8b8c4;
+  --g-54: #a3a3b0;
+  --g-46: #8e8e9b;
+  --g-38: #787886;
+  --g-32: #686875;
+  --g-26: #5c5c68;
+
+  /* Paleta oficial e unica: Grafite Escuro & Menta */
+  --accent: #0d9488;
+  --accent-bright: #2fa399;
+  --accent-hover: #108178;
+  --accent-deep: #136c67;
+  --accent-soft: #e7f4f3;
+  --accent-tint: #cae7e5;
+  --accent-soft-hover: #d8eeec;
+  --accent-rgb: 13, 148, 136;
+  --accent-contrast: #ffffff;
+
+  --shell-topo: #313339;
+  --shell-meio: #24262c;
+  --shell-fim: #212329;
+  --sidebar-texto: #d2d5df;
+  --sidebar-texto-hover: #ffffff;
+  --sidebar-divisor: rgba(255, 255, 255, 0.16);
+
+  --bg-page: var(--w-96);
+  --bg-surface: var(--w-100);
+  --bg-well: var(--w-91);
+  --text-strong: var(--g-26);
+  --text-body: var(--g-32);
+  --text-muted: var(--g-38);
+  --text-subtle: var(--g-46);
+  --border-hairline: var(--g-80);
+  --border-control: var(--g-70);
+
+  --shadow-xs: 0 1px 2px rgba(92, 92, 104, 0.05);
+  --shadow-sm: 0 6px 18px -6px rgba(92, 92, 104, 0.1), 0 1px 3px rgba(92, 92, 104, 0.05);
+  --shadow-md: 0 18px 42px -14px rgba(92, 92, 104, 0.16), 0 2px 8px rgba(92, 92, 104, 0.05);
+  --shadow-lg: 0 32px 72px -24px rgba(92, 92, 104, 0.22), 0 4px 14px rgba(92, 92, 104, 0.06);
+  --shadow-accent: 0 12px 28px -10px rgba(var(--accent-rgb), 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+
+  --font-outfit: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-agrave: 'Agrave Pro', Georgia, serif;
+  --font-bogle: 'BBH Bogle', 'Outfit', sans-serif;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 30px;
+  --radius-pill: 999px;
+  --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+}

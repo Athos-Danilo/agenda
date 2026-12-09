@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Configurações de Perfil | Tarefas</title>
+  <meta
+    name="description"
+    content="Gerencie foto de perfil, nome da conta Google, notificações, preferências da agenda, backup e exclusão de conta."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Agrave+Pro:wght@100;200;300;400;500;600;700&family=BBH+Bogle&family=Outfit:wght@100..900&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Cabeçalho Mobile -->
+  <header class="mobile-app-header">
+    <div class="mobile-header-left">
+      <a href="../04-agenda/index.html" class="mobile-brand-chip" aria-label="Tarefas, ir para Agenda">
+        <span class="mobile-brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <rect x="2.5" y="3.5" width="19" height="17" rx="5" stroke="currentColor" stroke-width="1.7" />
+            <path d="M7.5 2V5M16.5 2V5M3 9H21" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+            <rect x="7.4" y="12.4" width="4.2" height="4.2" rx="1.2" class="brand-glyph-accent" fill="currentColor" />
+            <path d="M13.8 14.5H17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="font-bogle mobile-brand-name">TAREFAS</span>
+      </a>
+      <span class="mobile-page-tag font-outfit fw-600">Perfil</span>
+    </div>
+
+    <div class="mobile-header-right">
+      <a href="../04-agenda/index.html" class="mobile-back-chip font-outfit fw-600">Agenda</a>
+      <button type="button" class="user-avatar-btn" id="mobileUserBtn" aria-label="Foto da conta">
+        <span class="avatar-circle font-bogle" id="mobileUserAvatar">AC</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="workspace-outer">
+    <div class="app-shell">
+      <!-- Barra Lateral Esquerda -->
+      <aside class="app-sidebar" aria-label="Menu principal da aplicação">
+        <div class="sidebar-top">
+          <a href="../01-boas-vindas/index.html" class="sidebar-brand" title="Tarefas">
+            <span class="sidebar-brand-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <rect x="2.5" y="3.5" width="19" height="17" rx="5" stroke="currentColor" stroke-width="1.65" />
+                <path d="M7.5 2V5M16.5 2V5M3 9H21" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" />
+                <rect x="7.4" y="12.4" width="4.2" height="4.2" rx="1.2" class="brand-glyph-accent" fill="currentColor" />
+                <path d="M13.8 14.5H17" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" />
+              </svg>
+            </span>
+            <span class="sidebar-wordmark font-bogle">TAREFAS</span>
+          </a>
+
+          <nav class="sidebar-nav" aria-label="Navegação do sistema">
+            <a href="../04-agenda/index.html" class="sidebar-link">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.75" />
+                <path d="M12 7.5V12L15.2 13.8" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+              </svg>
+              <span>Agenda</span>
+            </a>
+
+            <a href="../05-gestao-tarefas/index.html" class="sidebar-link">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="4" y="5" width="16" height="14" rx="3" stroke="currentColor" stroke-width="1.75" />
+                <path d="M8.5 10H15.5M8.5 14H13" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+              </svg>
+              <span>Gestão de Tarefas</span>
+            </a>
+
+            <a href="../06-cadastro-tarefa/index.html" class="sidebar-link">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.75" />
+                <path d="M12 8.5V15.5M8.5 12H15.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+              </svg>
+              <span>Nova Tarefa</span>
+            </a>
+
+            <a href="../07-detalhes-tarefa/index.html" class="sidebar-link">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="4" y="4" width="6.5" height="6.5" rx="1.6" stroke="currentColor" stroke-width="1.65" />
+                <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6" stroke="currentColor" stroke-width="1.65" />
+                <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6" stroke="currentColor" stroke-width="1.65" />
+                <path d="M7.25 10.5V16.75H13.5" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" />
+              </svg>
+              <span>Compostas</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="sidebar-bottom">
+          <a href="../08-configuracoes-perfil/index.html" class="sidebar-link is-active" aria-current="page">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="8.5" r="3.4" stroke="currentColor" stroke-width="1.7" />
+              <path d="M5.5 19.2C6.4 16.3 8.9 14.8 12 14.8C15.1 14.8 17.6 16.3 18.5 19.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+            </svg>
+            <span>Perfil e Ajustes</span>
+          </a>
+
+          <button type="button" class="sidebar-link is-muted" id="sidebarHelpBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.65" />
+              <path d="M9.8 9.6A2.3 2.3 0 0 1 14.3 10.2C14.3 11.7 12 12.1 12 13.7M12 16.7H12.01" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" />
+            </svg>
+            <span>Ajuda</span>
+          </button>
+
+          <a href="../02-login/index.html" class="sidebar-link is-muted" title="Voltar para o login">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M19 12H5M5 12L10 7M5 12L10 17" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Trocar conta</span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- Painel Principal de Configurações -->
+      <main class="main-panel" aria-label="Configurações de perfil e conta">
+        <header class="panel-header">
+          <div>
+            <span class="panel-kicker font-bogle">CONTA, NOTIFICAÇÕES E PRIVACIDADE</span>
+            <h1 class="panel-title font-outfit fw-600">Configurações de Perfil</h1>
+          </div>
+
+          <div class="panel-actions-group">
+            <a href="../04-agenda/index.html" class="pill-btn pill-btn-soft">Voltar à Agenda</a>
+            <button type="button" class="pill-btn pill-btn-primary" id="saveProfileTopBtn">Salvar alterações</button>
+            <div class="account-chip-static" aria-label="Usuário conectado">
+              <span class="avatar-circle font-bogle" id="desktopUserAvatar">AC</span>
+              <span class="account-chip-name font-outfit fw-500" id="desktopUserName">Ana Clara Ribeiro</span>
+            </div>
+          </div>
+        </header>
+
+        <div class="profile-scroll">
+          <div class="profile-grid">
+            <!-- Coluna Principal -->
+            <div class="profile-main-col">
+              <!-- Cartão 1: Identidade e Foto -->
+              <section class="settings-card" id="identitySection" aria-labelledby="identityHeading">
+                <div class="card-head">
+                  <div>
+                    <span class="panel-kicker font-bogle">IDENTIDADE GOOGLE</span>
+                    <h2 class="card-title font-outfit fw-600" id="identityHeading">Foto e Dados da Conta</h2>
+                  </div>
+                  <span class="google-verified-badge font-outfit fw-600">
+                    <span class="badge-dot" aria-hidden="true"></span>
+                    Google Conectado
+                  </span>
+                </div>
+
+                <!-- Foto do Perfil -->
+                <div class="photo-editor-row">
+                  <div class="photo-preview-frame" id="profilePhotoPreview" aria-label="Prévia da foto de perfil">
+                    <span class="font-bogle" id="profilePhotoInitials">AC</span>
+                  </div>
+
+                  <div class="photo-controls">
+                    <div class="photo-btn-row">
+                      <label class="pill-btn pill-btn-soft pill-btn-sm upload-photo-label" for="avatarFileInput">
+                        Enviar foto
+                      </label>
+                      <input type="file" id="avatarFileInput" accept="image/*" hidden />
+                      <button type="button" class="pill-btn pill-btn-soft pill-btn-sm" id="removePhotoBtn" hidden>
+                        Usar iniciais
+                      </button>
+                    </div>
+
+                    <div class="avatar-presets-row" role="group" aria-label="Estilos rápidos de avatar">
+                      <span class="presets-label font-outfit">Avatar rápido:</span>
+                      <button type="button" class="avatar-preset-btn is-selected" data-avatar-theme="sapphire" aria-label="Azul Safira" title="Azul Safira"></button>
+                      <button type="button" class="avatar-preset-btn" data-avatar-theme="graphite" aria-label="Grafite Minimal" title="Grafite Minimal"></button>
+                      <button type="button" class="avatar-preset-btn" data-avatar-theme="silver" aria-label="Prata Claro" title="Prata Claro"></button>
+                      <button type="button" class="avatar-preset-btn" data-avatar-theme="soft-blue" aria-label="Azul Suave" title="Azul Suave"></button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="fields-grid-2">
+                  <div class="field-group">
+                    <label class="field-label font-outfit fw-600" for="profileNameInput">Nome da conta</label>
+                    <input
+                      type="text"
+                      id="profileNameInput"
+                      class="apple-input font-outfit"
+                      maxlength="80"
+                      placeholder="Seu nome completo"
+                      required
+                    />
+                  </div>
+
+                  <div class="field-group">
+                    <label class="field-label font-outfit fw-600" for="profileFocusSelect">Foco de produtividade</label>
+                    <select id="profileFocusSelect" class="apple-input font-outfit">
+                      <option value="Trabalho e Projetos">Trabalho e Projetos</option>
+                      <option value="Pessoal e Rotina">Pessoal e Rotina</option>
+                      <option value="Estudos e Metas">Estudos e Metas</option>
+                      <option value="Equipe e Liderança">Equipe e Liderança</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label font-outfit fw-600" for="profileEmailInput">E-mail vinculado (Google Auth)</label>
+                  <div class="email-readonly-wrap">
+                    <input
+                      type="email"
+                      id="profileEmailInput"
+                      class="apple-input font-outfit email-input"
+                      readonly
+                      aria-readonly="true"
+                    />
+                    <button type="button" class="pill-btn pill-btn-soft pill-btn-sm" id="copyEmailBtn">Copiar</button>
+                    <a href="../02-login/index.html" class="pill-btn pill-btn-soft pill-btn-sm">Trocar conta</a>
+                  </div>
+                  <span class="field-hint font-agrave is-italic">
+                    Seu e-mail é autenticado via conta Google; para alternar o endereço principal, acesse Trocar conta.
+                  </span>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label font-outfit fw-600" for="profileBioInput">Nota pessoal ou objetivo semanal</label>
+                  <input
+                    type="text"
+                    id="profileBioInput"
+                    class="apple-input font-agrave"
+                    maxlength="140"
+                    placeholder="Ex: Priorizar entregas compostas no período da manhã"
+                  />
+                </div>
+              </section>
+
+              <!-- Cartão 2: Notificações -->
+              <section class="settings-card" id="notificationsSection" aria-labelledby="notificationsHeading">
+                <div class="card-head">
+                  <div>
+                    <span class="panel-kicker font-bogle">LEMBRETES E ALERTAS</span>
+                    <h2 class="card-title font-outfit fw-600" id="notificationsHeading">Notificações</h2>
+                  </div>
+                </div>
+
+                <div class="switches-stack">
+                  <div class="switch-row">
+                    <div>
+                      <strong class="switch-title font-outfit fw-600">Alertas de tarefas urgentes e altas</strong>
+                      <p class="switch-sub font-agrave is-italic">Notifica antes do horário agendado na linha do tempo.</p>
+                    </div>
+                    <label class="ios-switch" for="notifUrgentToggle">
+                      <input type="checkbox" id="notifUrgentToggle" checked />
+                      <span class="ios-switch-track" aria-hidden="true"></span>
+                    </label>
+                  </div>
+
+                  <div class="switch-row">
+                    <div>
+                      <strong class="switch-title font-outfit fw-600">Resumo matinal da agenda por e-mail</strong>
+                      <p class="switch-sub font-agrave is-italic">Envia às 08:00 a lista de compromissos e prioridades do dia.</p>
+                    </div>
+                    <label class="ios-switch" for="notifMorningToggle">
+                      <input type="checkbox" id="notifMorningToggle" checked />
+                      <span class="ios-switch-track" aria-hidden="true"></span>
+                    </label>
+                  </div>
+
+                  <div class="switch-row">
+                    <div>
+                      <strong class="switch-title font-outfit fw-600">Progresso de tarefas compostas</strong>
+                      <p class="switch-sub font-agrave is-italic">Avisa quando todas as subtarefas de uma entrega forem concluídas.</p>
+                    </div>
+                    <label class="ios-switch" for="notifCompositeToggle">
+                      <input type="checkbox" id="notifCompositeToggle" checked />
+                      <span class="ios-switch-track" aria-hidden="true"></span>
+                    </label>
+                  </div>
+
+                  <div class="switch-row">
+                    <div>
+                      <strong class="switch-title font-outfit fw-600">Modo Não Perturbe noturno (22:00 às 07:00)</strong>
+                      <p class="switch-sub font-agrave is-italic">Pausa notificações sonoras e visuais durante o período de descanso.</p>
+                    </div>
+                    <label class="ios-switch" for="notifDndToggle">
+                      <input type="checkbox" id="notifDndToggle" />
+                      <span class="ios-switch-track" aria-hidden="true"></span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="fields-grid-2">
+                  <div class="field-group">
+                    <label class="field-label font-outfit fw-600" for="notifLeadSelect">Antecedência padrão dos avisos</label>
+                    <select id="notifLeadSelect" class="apple-input font-outfit">
+                      <option value="0">No horário exato</option>
+                      <option value="10">10 minutos antes</option>
+                      <option value="15" selected>15 minutos antes</option>
+                      <option value="30">30 minutos antes</option>
+                      <option value="60">1 hora antes</option>
+                    </select>
+                  </div>
+
+                  <div class="field-group">
+                    <label class="field-label font-outfit fw-600" for="notifSoundSelect">Som das notificações</label>
+                    <select id="notifSoundSelect" class="apple-input font-outfit">
+                      <option value="suave" selected>Pulso suave (Minimal)</option>
+                      <option value="cristal">Acorde discreto</option>
+                      <option value="silencioso">Somente banner visual</option>
+                    </select>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Cartão 3: Preferências da Agenda e App -->
+              <section class="settings-card" id="preferencesSection" aria-labelledby="preferencesHeading">
+                <div class="card-head">
+                  <div>
+                    <span class="panel-kicker font-bogle">EXPERIÊNCIA DA AGENDA</span>
+                    <h2 class="card-title font-outfit fw-600" id="preferencesHeading">Preferências do Sistema</h2>
+                  </div>
+                </div>
+
+                <div class="fields-grid-3">
+                  <div class="field-group">
+                    <label class="field-label font-outfit fw-600" for="prefDefaultViewSelect">Tela inicial ao entrar</label>
+                    <select id="prefDefaultViewSelect" class="apple-input font-outfit">
+                      <option value="Agenda por Horários" selected>Agenda por Horários</option>
+                      <option value="Quadro por Prioridade">Quadro por Prioridade</option>
+                      <option value="Lista Geral">Lista Geral</option>
+                    </select>
+                  </div>
+
+                  <div class="field-group">
+                    <label class="field-label font-outfit fw-600" for="prefWeekStartSelect">Início da semana</label>
+                    <select id="prefWeekStartSelect" class="apple-input font-outfit">
+                      <option value="segunda" selected>Segunda-feira</option>
+                      <option value="domingo">Domingo</option>
+                    </select>
+                  </div>
+
+                  <div class="field-group">
+                    <label class="field-label font-outfit fw-600" for="prefDurationSelect">Duração padrão ao criar</label>
+                    <select id="prefDurationSelect" class="apple-input font-outfit">
+                      <option value="30min">30 minutos</option>
+                      <option value="45min">45 minutos</option>
+                      <option value="1h" selected>1 hora</option>
+                      <option value="1h 30m">1 hora e 30 min</option>
+                      <option value="2h">2 horas</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="switches-stack">
+                  <div class="switch-row">
+                    <div>
+                      <strong class="switch-title font-outfit fw-600">Ocultar calendário por padrão na Agenda</strong>
+                      <p class="switch-sub font-agrave is-italic">Mantém o painel do calendário recolhido ao abrir a Tela 04 para dar foco total à linha do tempo.</p>
+                    </div>
+                    <label class="ios-switch" for="prefHideCalendarToggle">
+                      <input type="checkbox" id="prefHideCalendarToggle" />
+                      <span class="ios-switch-track" aria-hidden="true"></span>
+                    </label>
+                  </div>
+
+                  <div class="switch-row">
+                    <div>
+                      <strong class="switch-title font-outfit fw-600">Expandir subtarefas na linha do tempo</strong>
+                      <p class="switch-sub font-agrave is-italic">Exibe automaticamente todas as etapas das tarefas compostas na Agenda.</p>
+                    </div>
+                    <label class="ios-switch" for="prefExpandSubsToggle">
+                      <input type="checkbox" id="prefExpandSubsToggle" checked />
+                      <span class="ios-switch-track" aria-hidden="true"></span>
+                    </label>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Cartão 4: Zona de Perigo (Apagar Conta e Sessão) -->
+              <section class="settings-card danger-card" id="dangerSection" aria-labelledby="dangerHeading">
+                <div class="card-head">
+                  <div>
+                    <span class="panel-kicker font-bogle">SESSÃO E EXCLUSÃO</span>
+                    <h2 class="card-title font-outfit fw-600" id="dangerHeading">Gerenciar ou Apagar Conta</h2>
+                  </div>
+                </div>
+
+                <p class="danger-desc font-agrave">
+                  Ao apagar sua conta, desconectamos o vínculo com o Google neste dispositivo e removemos de forma permanente suas tarefas, subtarefas compostas e preferências de notificação.
+                </p>
+
+                <div class="danger-actions-row">
+                  <a href="../02-login/index.html" class="pill-btn pill-btn-soft">Encerrar sessão atual</a>
+                  <button type="button" class="pill-btn pill-btn-danger" id="openDeleteAccountModalBtn">
+                    Apagar minha conta
+                  </button>
+                </div>
+              </section>
+            </div>
+
+            <!-- Coluna Lateral (Resumo da Conta e Backup) -->
+            <aside class="profile-side-col" aria-label="Resumo da conta e backup de dados">
+              <div class="side-summary-card">
+                <span class="panel-kicker font-bogle">CARTÃO DO PERFIL</span>
+
+                <div class="side-profile-identity">
+                  <div class="side-avatar-badge" id="sideAvatarPreview">
+                    <span class="font-bogle" id="sideAvatarInitials">AC</span>
+                  </div>
+                  <div class="side-identity-texts">
+                    <strong class="side-name font-outfit fw-600" id="sideNamePreview">Ana Clara Ribeiro</strong>
+                    <span class="side-email font-outfit" id="sideEmailPreview">ana.clara@gmail.com</span>
+                    <span class="side-focus-tag font-outfit fw-600" id="sideFocusPreview">Trabalho e Projetos</span>
+                  </div>
+                </div>
+
+                <p class="side-bio-quote font-agrave is-italic" id="sideBioPreview">
+                  Organizando entregas compostas e prioridades diárias.
+                </p>
+
+                <div class="side-metrics-grid">
+                  <div class="side-metric-box">
+                    <strong class="font-bogle" id="statTotalTasks">0</strong>
+                    <span>Tarefas</span>
+                  </div>
+                  <div class="side-metric-box">
+                    <strong class="font-bogle" id="statComposites">0</strong>
+                    <span>Compostas</span>
+                  </div>
+                  <div class="side-metric-box">
+                    <strong class="font-bogle" id="statDoneTasks">0</strong>
+                    <span>Concluídas</span>
+                  </div>
+                </div>
+
+                <button type="button" class="pill-btn pill-btn-primary pill-btn-full" id="saveProfileSideBtn">
+                  Salvar configurações
+                </button>
+              </div>
+
+              <div class="side-summary-card">
+                <span class="panel-kicker font-bogle">DADOS E PRIVACIDADE</span>
+                <h3 class="side-card-subtitle font-outfit fw-600">Cópia de segurança</h3>
+                <p class="side-card-text font-agrave">
+                  Baixe um arquivo JSON com todas as suas tarefas e subtarefas ou restaure os exemplos iniciais para demonstração.
+                </p>
+
+                <div class="side-btn-stack">
+                  <button type="button" class="pill-btn pill-btn-soft pill-btn-full" id="exportJsonBtn">
+                    Exportar tarefas (.json)
+                  </button>
+                  <button type="button" class="pill-btn pill-btn-soft pill-btn-full" id="restoreDemoBtn">
+                    Restaurar tarefas de exemplo
+                  </button>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast de Feedback -->
+  <div class="toast-banner" id="profileToast" hidden role="status" aria-live="polite"></div>
+
+  <!-- Nav Bar Inferior Mobile (5 itens, Conta ativa) -->
+  <nav class="mobile-bottom-nav" aria-label="Menu inferior mobile">
+    <a href="../04-agenda/index.html" class="mobile-nav-item">
+      <span class="mobile-nav-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <rect x="3.5" y="4.5" width="17" height="16" rx="4" stroke="currentColor" stroke-width="1.75" />
+          <path d="M8 2.8V5.8M16 2.8V5.8M3.8 9.5H20.2" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+        </svg>
+      </span>
+      <span class="mobile-nav-label">Agenda</span>
+    </a>
+
+    <a href="../05-gestao-tarefas/index.html" class="mobile-nav-item">
+      <span class="mobile-nav-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M8.5 7.5H19M8.5 12H19M8.5 16.5H15.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+          <circle cx="5" cy="7.5" r="1" fill="currentColor" />
+          <circle cx="5" cy="12" r="1" fill="currentColor" />
+          <circle cx="5" cy="16.5" r="1" fill="currentColor" />
+        </svg>
+      </span>
+      <span class="mobile-nav-label">Tarefas</span>
+    </a>
+
+    <a href="../06-cadastro-tarefa/index.html" class="mobile-nav-add" aria-label="Nova tarefa">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+      </svg>
+    </a>
+
+    <a href="../07-detalhes-tarefa/index.html" class="mobile-nav-item">
+      <span class="mobile-nav-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <rect x="4" y="4" width="6.5" height="6.5" rx="1.6" stroke="currentColor" stroke-width="1.65" />
+          <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6" stroke="currentColor" stroke-width="1.65" />
+          <path d="M7.25 10.5V16.75H13.5" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" />
+        </svg>
+      </span>
+      <span class="mobile-nav-label">Compostas</span>
+    </a>
+
+    <a href="../08-configuracoes-perfil/index.html" class="mobile-nav-item is-active" aria-current="page">
+      <span class="mobile-nav-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="8.5" r="3.2" stroke="currentColor" stroke-width="1.75" />
+          <path d="M5.5 19.2C6.4 16.5 8.8 15 12 15C15.2 15 17.6 16.5 18.5 19.2" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+        </svg>
+      </span>
+      <span class="mobile-nav-label">Conta</span>
+    </a>
+  </nav>
+
+  <!-- Modal de Confirmação de Exclusão de Conta -->
+  <div class="sheet-backdrop" id="deleteAccountSheet" hidden aria-hidden="true">
+    <div class="sheet-dialog" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <button type="button" class="sheet-close" id="closeDeleteModalBtn" aria-label="Fechar">✕</button>
+      <span class="sheet-kicker font-bogle">AÇÃO IRREVERSÍVEL</span>
+      <h2 class="sheet-title font-outfit fw-600" id="deleteModalTitle">Apagar conta permanentemente?</h2>
+      <p class="delete-modal-text font-agrave">
+        A conta <strong class="font-outfit" id="deleteModalEmail">ana.clara@gmail.com</strong> e todas as tarefas, subtarefas compostas e configurações salvas neste navegador serão removidas.
+      </p>
+
+      <div class="field-group" style="margin-top: 12px;">
+        <label class="field-label font-outfit fw-600" for="confirmDeleteInput">
+          Digite <strong>APAGAR</strong> para confirmar
+        </label>
+        <input
+          type="text"
+          id="confirmDeleteInput"
+          class="apple-input font-outfit"
+          placeholder="APAGAR"
+          autocomplete="off"
+        />
+        <span class="field-error" id="confirmDeleteError" hidden>Digite APAGAR exatamente em maiúsculas para confirmar.</span>
+      </div>
+
+      <div class="info-sheet-actions">
+        <button type="button" class="pill-btn pill-btn-soft" id="cancelDeleteBtn">Cancelar</button>
+        <button type="button" class="pill-btn pill-btn-danger" id="confirmDeleteBtn">
+          Confirmar exclusão
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sheet Genérico (Ajuda / Confirmação de Restauração) -->
+  <div class="sheet-backdrop" id="infoSheet" hidden aria-hidden="true">
+    <div class="sheet-dialog" role="dialog" aria-modal="true" aria-labelledby="infoSheetTitle">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <button type="button" class="sheet-close" id="closeInfoSheetBtn" aria-label="Fechar">✕</button>
+      <span class="sheet-kicker font-bogle" id="infoSheetKicker">TAREFAS</span>
+      <h2 class="sheet-title font-outfit fw-600" id="infoSheetTitle">Ajuda</h2>
+      <div class="info-sheet-body font-agrave" id="infoSheetBody"></div>
+      <div class="info-sheet-actions" id="infoSheetActions"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
