@@ -4,8 +4,7 @@ import { Copy } from "lucide-react";
 import { Link, useNavigate } from "react-router";
 import { toast } from "sonner";
 
-import { apiAuth, apiPerfil, apiTarefas, ErroApi } from "../../biblioteca/api";
-import { obterDataHojeIso } from "../../biblioteca/datas";
+import { apiAuth, apiPerfil, ErroApi } from "../../biblioteca/api";
 import { prepararAvatarParaEnvio } from "../../biblioteca/imagem";
 import { tocarSomNotificacao } from "../../biblioteca/som";
 import { MolduraApp } from "../../componentes/layout/MolduraApp";
@@ -67,7 +66,6 @@ export function TelaConfiguracoesPerfil() {
 
   const [salvando, setSalvando] = useState(false);
   const [enviandoFoto, setEnviandoFoto] = useState(false);
-  const [restaurandoExemplos, setRestaurandoExemplos] = useState(false);
   const [modalExcluirAberto, setModalExcluirAberto] = useState(false);
   const [confirmacaoTexto, setConfirmacaoTexto] = useState("");
   const [erroConfirmacao, setErroConfirmacao] = useState(false);
@@ -236,89 +234,6 @@ export function TelaConfiguracoesPerfil() {
       toast.success("E-mail copiado para a área de transferência");
     } catch {
       toast.info(emailCopia);
-    }
-  }
-
-  async function exportarBackup() {
-    try {
-      const blob = await apiPerfil.exportarBackupJson();
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = `tarefas-backup-${obterDataHojeIso()}.json`;
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      URL.revokeObjectURL(url);
-      toast.success("Backup JSON baixado com sucesso");
-    } catch (erro) {
-      toast.error(erro instanceof ErroApi ? erro.message : "Erro ao exportar tarefas.");
-    }
-  }
-
-  async function restaurarTarefasExemplo() {
-    const hoje = obterDataHojeIso();
-    setRestaurandoExemplos(true);
-    try {
-      await apiTarefas.criar({
-        titulo: "Revisão matinal da agenda",
-        descricao: "Confirmar compromissos e horários do dia",
-        data_agendada: hoje,
-        horario: "08:30",
-        duracao: "1h",
-        concluida: true,
-        subtarefas: [],
-      });
-      await apiTarefas.criar({
-        titulo: "Lançamento da versão 2.0",
-        descricao: "Entrega composta por 3 etapas conectadas",
-        data_agendada: hoje,
-        horario: "10:00",
-        duracao: "2h",
-        subtarefas: [
-          { titulo: "Validar fluxo de acesso e segurança da conta", concluida: false },
-          { titulo: "Testar layout responsivo no celular", concluida: false },
-          { titulo: "Publicar notas da versão", concluida: false },
-        ],
-      });
-      await apiTarefas.criar({
-        titulo: "Pausa para almoço e descanso",
-        descricao: "Intervalo para recarregar as energias",
-        data_agendada: hoje,
-        horario: "12:00",
-        duracao: "1h 30m",
-        subtarefas: [],
-      });
-      await apiTarefas.criar({
-        titulo: "Estruturar módulo de tarefas compostas",
-        descricao: "Hierarquia de subtarefas e cálculo automático de progresso",
-        data_agendada: hoje,
-        horario: "14:30",
-        duracao: "1h 30m",
-        subtarefas: [
-          { titulo: "Definir modelo de árvore de tarefas", concluida: true },
-          { titulo: "Integrar barra de progresso na linha do tempo", concluida: false },
-        ],
-      });
-      await apiTarefas.criar({
-        titulo: "Leitura e revisão leve da semana",
-        descricao: "Preparar entregas para a próxima semana",
-        data_agendada: hoje,
-        horario: "17:30",
-        duracao: "45min",
-        subtarefas: [],
-      });
-
-      void queryClient.invalidateQueries({ queryKey: ["agenda-dia"] });
-      void queryClient.invalidateQueries({ queryKey: ["agenda-calendario"] });
-      void queryClient.invalidateQueries({ queryKey: ["tarefas-gestao"] });
-      void queryClient.invalidateQueries({ queryKey: ["perfil"] });
-
-      toast.success("Tarefas de exemplo adicionadas para hoje");
-    } catch (erro) {
-      toast.error(erro instanceof ErroApi ? erro.message : "Erro ao restaurar exemplos.");
-    } finally {
-      setRestaurandoExemplos(false);
     }
   }
 
@@ -1069,39 +984,6 @@ export function TelaConfiguracoesPerfil() {
                     </div>
                   </div>
                 </section>
-
-                <div className="flex flex-col gap-2.5 rounded-[18px] border border-[var(--g-84)] bg-[var(--w-98)] p-4">
-                  <span className="font-bogle text-[0.65rem] tracking-[0.12em] text-[var(--accent)]">
-                    DADOS E PRIVACIDADE
-                  </span>
-                  <h3 className="font-outfit fw-600 m-0 text-[0.96rem] text-[var(--text-strong)]">
-                    Cópia de segurança
-                  </h3>
-                  <p className="font-agrave m-0 text-[0.81rem] leading-[1.45] text-[var(--text-muted)]">
-                    Baixe um arquivo JSON com todas as suas tarefas e subtarefas ou crie os
-                    exemplos iniciais para hoje.
-                  </p>
-
-                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                    <button
-                      type="button"
-                      onClick={() => void exportarBackup()}
-                      className="pill-btn pill-btn-soft pill-btn-sm pill-btn-full"
-                    >
-                      Exportar tarefas (.json)
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => void restaurarTarefasExemplo()}
-                      disabled={restaurandoExemplos}
-                      className="pill-btn pill-btn-soft pill-btn-sm pill-btn-full"
-                    >
-                      {restaurandoExemplos
-                        ? "Criando exemplos..."
-                        : "Restaurar tarefas de exemplo"}
-                    </button>
-                  </div>
-                </div>
               </div>
             </div>
           )}

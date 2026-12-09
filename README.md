@@ -8,7 +8,7 @@ Aplicação web de agenda diária e gestão de tarefas com back-end em Node.js, 
 - Agenda diária (`/agenda`) com calendário mensal, panorama do mês, busca no dia, criação rápida, tarefas para o dia todo empilhadas no topo, validação de conflito de horário, subtarefas compostas e lembretes antes do início.
 - Gestão de tarefas (`/tarefas`) com indicadores de totais, filtros por status e composição, ordenação e busca geral.
 - Editor de tarefas (`/tarefas/nova` e `/tarefas/:id/editar`) com opção para o dia todo, subtarefas reordenáveis e prévia ao vivo.
-- Configurações de perfil (`/perfil`) com foto ou iniciais de avatar, alteração de senha e pergunta secreta, preferências de notificação e sistema, exportação em `.json` e exclusão definitiva da conta.
+- Configurações de perfil (`/perfil`) com foto ou iniciais de avatar, alteração de senha e pergunta secreta, preferências de notificação e sistema e exclusão definitiva da conta.
 
 ## Estrutura do projeto
 

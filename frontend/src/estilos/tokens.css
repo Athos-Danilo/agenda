@@ -26,7 +26,7 @@
 
   --font-outfit: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-agrave: 'Agrave Pro', Georgia, serif;
-  --font-bogle: 'BBH Bogle', 'Outfit', sans-serif;
+  --font-bogle: 'Barlow Condensed', 'Outfit', sans-serif;
 
   --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -85,7 +85,7 @@
 
   --font-outfit: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-agrave: 'Agrave Pro', Georgia, serif;
-  --font-bogle: 'BBH Bogle', 'Outfit', sans-serif;
+  --font-bogle: 'Barlow Condensed', 'Outfit', sans-serif;
 
   --radius-sm: 10px;
   --radius-md: 16px;

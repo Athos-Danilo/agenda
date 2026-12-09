@@ -139,19 +139,6 @@ export function criarRoteadorPerfil(servicos: ServicosAplicacao): Router {
     }),
   );
 
-  roteador.get(
-    "/account/export",
-    envolverRota(async (_req, res) => {
-      const usuarioAtual = obterUsuarioAtual(res);
-      const dados = await servicos.servicoConta.exportarDados(usuarioAtual.id);
-      const conteudo = JSON.stringify(dados, null, 2);
-
-      res.setHeader("Content-Type", "application/json; charset=utf-8");
-      res.setHeader("Content-Disposition", 'attachment; filename="tarefas-backup.json"');
-      res.status(200).send(conteudo);
-    }),
-  );
-
   roteador.delete(
     "/account",
     envolverRota(async (req, res) => {

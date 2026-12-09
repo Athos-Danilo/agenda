@@ -308,17 +308,6 @@ export const apiPerfil = {
       corpo: preferencias,
     }),
 
-  exportarBackupJson: async () => {
-    const tokenAtual = usarSessao.getState().tokenAcesso;
-    const resposta = await fetch(`${URL_BASE_API}/api/account/export`, {
-      headers: tokenAtual ? { Authorization: `Bearer ${tokenAtual}` } : {},
-    });
-    if (!resposta.ok) {
-      throw new ErroApi(await extrairMensagemErro(resposta), resposta.status);
-    }
-    return resposta.blob();
-  },
-
   apagarConta: (confirmacao: string) =>
     requisitar<{ mensagem: string }>("/api/account", {
       metodo: "DELETE",

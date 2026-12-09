@@ -55,6 +55,7 @@
 
 .font-bogle {
   font-family: var(--font-bogle);
+  font-weight: 600;
   letter-spacing: 0.03em;
 }
 
